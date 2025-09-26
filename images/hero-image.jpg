@@ -1,0 +1,13 @@
+# 占位图片说明
+这是一个占位图片文件。在实际项目中，您应该：
+
+1. 将您的个人照片重命名为 hero-image.jpg 并替换此文件
+2. 建议使用 400x400 像素的正方形图片
+3. 支持格式：JPG, PNG, WebP
+4. 文件大小建议不超过 500KB
+
+如果您需要占位图片，可以使用以下服务：
+- https://via.placeholder.com/400x400/667eea/ffffff?text=Your+Photo
+- https://picsum.photos/400/400
+
+将此文件替换为您的实际照片后，网站将显示您的个人头像。
