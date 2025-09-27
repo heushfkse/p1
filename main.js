@@ -120,14 +120,31 @@ function initContactForm() {
         const email = formData.get('email');
         const message = formData.get('message');
         
+        // 获取当前语言的通知消息
+        const currentLang = localStorage.getItem('language') || 'zh-CN';
+        const messages = {
+            'zh-CN': {
+                required: '请填写所有必填字段',
+                invalidEmail: '请输入有效的邮箱地址',
+                sending: '发送中...',
+                success: '消息发送成功！我会尽快回复您。'
+            },
+            'en': {
+                required: 'Please fill in all required fields',
+                invalidEmail: 'Please enter a valid email address',
+                sending: 'Sending...',
+                success: 'Message sent successfully! I will reply to you as soon as possible.'
+            }
+        };
+        
         // 基本验证
         if (!name || !email || !message) {
-            showNotification('请填写所有必填字段', 'error');
+            showNotification(messages[currentLang].required, 'error');
             return;
         }
         
         if (!isValidEmail(email)) {
-            showNotification('请输入有效的邮箱地址', 'error');
+            showNotification(messages[currentLang].invalidEmail, 'error');
             return;
         }
         
@@ -135,13 +152,13 @@ function initContactForm() {
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const originalText = submitButton.textContent;
         
-        submitButton.textContent = '发送中...';
+        submitButton.textContent = messages[currentLang].sending;
         submitButton.disabled = true;
         
         // 模拟API调用
         setTimeout(() => {
             // 成功发送
-            showNotification('消息发送成功！我会尽快回复您。', 'success');
+            showNotification(messages[currentLang].success, 'success');
             contactForm.reset();
             submitButton.textContent = originalText;
             submitButton.disabled = false;
@@ -232,14 +249,25 @@ function initNavbarScroll() {
     
     window.addEventListener('scroll', function() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const isDarkMode = document.body.classList.contains('dark-mode');
         
-        // 添加/移除背景效果
+        // 添加/移除背景效果 - 根据主题模式设置不同的背景色
         if (scrollTop > 50) {
-            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-            navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            if (isDarkMode) {
+                navbar.style.background = 'rgba(26, 26, 26, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
         } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.boxShadow = 'none';
+            if (isDarkMode) {
+                navbar.style.background = 'rgba(26, 26, 26, 0.95)';
+                navbar.style.boxShadow = 'none';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
         }
         
         // 隐藏/显示导航栏
